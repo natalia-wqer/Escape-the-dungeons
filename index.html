@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape the Dungeon</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    #game-container {
+      max-width: 600px;
+      background: #1e1e1e;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    #game-text {
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    #choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-button {
+      background-color: #6200ea;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 1.1em;
+      transition: background 0.2s ease;
+    }
+
+    .choice-button:hover {
+      background-color: #4500a8;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <div id="game-text"></div>
+    <div id="choices"></div>
+  </div>
+
+  <script>
+    const gameContainer = document.getElementById('game-container');
+    const gameText = document.getElementById('game-text');
+    const choices = document.getElementById('choices');
+
+    let gameState = {};
+
+    function startGame() {
+      gameState = {};
+      showTextNode(1);
+    }
+
+    function showTextNode(id) {
+      const textNode = textNodes.find(node => node.id === id);
+      gameText.innerText = textNode.text;
+      while (choices.firstChild) {
+        choices.removeChild(choices.firstChild);
+      }
+
+      textNode.choices.forEach(choice => {
+        const button = document.createElement('button');
+        button.innerText = choice.text;
+        button.classList.add('choice-button');
+        button.addEventListener('click', () => makeChoice(choice));
+        choices.appendChild(button);
+      });
+    }
+
+    function makeChoice(choice) {
+      const nextTextNodeId = choice.nextText;
+      if (nextTextNodeId <= 0) {
+        return startGame();
+      }
+      showTextNode(nextTextNodeId);
+    }
+
+    const textNodes = [
+      {
+        id: 1,
+        text: "Welcome to 'Escape the Dungeon'! You wake up in a dark, damp room. Two doors stand before you. Which do you choose?",
+        choices: [
+          { text: 'Take the left door', nextText: 2 },
+          { text: 'Take the right door', nextText: 3 }
+        ]
+      },
+      {
+        id: 2,
+        text: "You enter a dimly lit hallway. Suddenly, you hear growling behind you. What do you do?",
+        choices: [
+          { text: 'Run', nextText: 4 },
+          { text: 'Fight', nextText: 5 },
+          { text: 'Hide', nextText: 6 }
+        ]
+      },
+      {
+        id: 3,
+        text: "The right door leads to a room filled with glowing symbols and a mysterious riddle: 'I speak without a mouth and hear without ears. I have no body, but I come alive with wind.' What am I?",
+        choices: [
+          { text: 'Answer: Echo', nextText: 7 },
+          { text: 'Answer: Whisper', nextText: 8 },
+          { text: 'Give up', nextText: 9 }
+        ]
+      },
+      {
+        id: 4,
+        text: "You run as fast as you can, but the growling creature catches up to you. Game Over.",
+        choices: [
+          { text: 'Restart', nextText: -1 }
+        ]
+      },
+      {
+        id: 5,
+        text: "Armed with a broken stick, you courageously fight the creature. You scare it away and move forward. You found the exit! Congratulations!",
+        choices: [
+          { text: 'Restart', nextText: -1 }
+        ]
+      },
+      {
+        id: 6,
+        text: "You hide behind a barrel and hold your breath. The creature walks past you and leaves. You eventually find another room and escape. Congratulations!",
+        choices: [
+          { text: 'Restart', nextText: -1 }
+        ]
+      },
+      {
+        id: 7,
+        text: "Correct! The door opens, and you escape the dungeon. Congratulations!",
+        choices: [
+          { text: 'Restart', nextText: -1 }
+        ]
+      },
+      {
+        id: 8,
+        text: "Wrong answer! The room collapses, and you are trapped forever. Game Over.",
+        choices: [
+          { text: 'Restart', nextText: -1 }
+        ]
+      },
+      {
+        id: 9,
+        text: "You give up, and the room fades to darkness. Game Over.",
+        choices: [
+          { text: 'Restart', nextText: -1 }
+        ]
+      }
+    ];
+
+    startGame();
+  </script>
+</body>
+</html>
